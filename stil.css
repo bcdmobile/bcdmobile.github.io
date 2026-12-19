@@ -149,9 +149,9 @@ h2 { font: 800 clamp(32px, 4vw, 50px)/1.08 var(--yazi); letter-spacing: -.03em; 
 /* ---------- yana kayan kartlar ---------- */
 .serit-dis { position: relative; }
 .serit { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding: 10px max(24px, (100% - 1200px) / 2) 30px; scroll-padding-inline: max(24px, (100% - 1200px) / 2); }
+  padding: 10px 0 30px; overscroll-behavior-x: contain; }
 .serit::-webkit-scrollbar { display: none; }
-.kart { flex: 0 0 clamp(280px, 38vw, 470px); scroll-snap-align: start; cursor: pointer; text-align: left; }
+.kart { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; scroll-snap-align: start; cursor: pointer; text-align: left; }
 .kart .resim { position: relative; aspect-ratio: 1024 / 500; border-radius: var(--r); overflow: hidden;
   background: var(--gece-3); box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .8), 0 0 0 1px var(--kenar);
   transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
@@ -262,6 +262,7 @@ footer .telif { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid va
 .belge .tarih { color: var(--soluk); }
 
 /* ---------- telefon ve tablet ---------- */
+@media (max-width: 1100px) and (min-width: 901px) { .kart { flex-basis: calc((100% - 22px) / 2); } }
 @media (max-width: 900px) {
   .acilis { padding: 92px 0 50px; }
   .acilis .kap { grid-template-columns: 1fr; gap: 50px; }
@@ -278,6 +279,7 @@ footer .telif { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid va
   .dil { margin-left: auto; }
   .oklar { display: none; }
   .kart { flex-basis: 84%; }
+  .serit { scroll-padding-inline: 0; }
   .pencere { height: calc(100% - 24px); border-radius: 24px 24px 0 0; }
   .d-kimlik { padding: 0 22px; margin-top: -44px; flex-wrap: wrap; }
   .d-kimlik > img { width: 84px; height: 84px; border-radius: 20px; }

@@ -10,10 +10,10 @@ const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- yıldızlar ---------- */
 (() => {
   const k = $('.yildizlar'); if (!k) return;
-  const n = innerWidth < 700 ? 45 : 90;
+  const n = innerWidth < 700 ? 130 : 260;
   let h = '';
   for (let i = 0; i < n; i++) {
-    const b = Math.random() < .15 ? 3 : Math.random() < .5 ? 2 : 1;
+    const r = Math.random(), b = r < .06 ? 3 : r < .35 ? 2 : 1;
     h += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${b}px;height:${b}px;animation-delay:${-Math.random() * 4}s;animation-duration:${3 + Math.random() * 4}s"></i>`;
   }
   k.innerHTML = h;

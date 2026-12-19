@@ -174,7 +174,7 @@ def sayfa(dil):
     <div><p class="ust-yazi">{e(t["oyun_ust"])}</p><h2>{e(t["oyun_bas"])}</h2><p>{e(t["oyun_alt"])}</p></div>
     <div class="oklar"><button data-yon="-1" aria-label="←">{SVG_SOL}</button><button data-yon="1" aria-label="→">{SVG_SAG}</button></div>
   </div></div>
-  <div class="serit-dis belir"><div class="serit">{"".join(kart(o, v, t) for o, v in oyunlar)}</div></div>
+  <div class="serit-dis kap belir"><div class="serit">{"".join(kart(o, v, t) for o, v in oyunlar)}</div></div>
 </section>
 
 <section class="bolum" id="uygulamalar"><div class="kap">
