@@ -149,8 +149,6 @@ def sayfa(dil):
         f'<span class="ad"><img src="{v["ikon"]}" alt="">{e(v["ad"].split(":")[0])}</span></button>'
         for i, (o, v) in enumerate(oyunlar, 1))
     guven = "".join(f'<div><span class="simge">{s}</span><div><h3>{e(b)}</h3><p>{e(m)}</p></div></div>' for s, b, m in t["guven"])
-    sayilar = (f'<div class="sayilar belir"><span><b>{len(oyunlar)}</b>{e(t["s_oyun"])}</span>'
-               f'<span><b>{len(uyglar)}</b>{e(t["s_uyg"])}</span><span><b>{len(DILLER)}</b>{e(t["s_dil"])}</span></div>')
     metinler = {k: t[k] for k in ["canli", "yakinda", "yakinda_uzun", "indir", "video", "ekranlar", "ozellikler", "gizlilik", "kapat", "yas", "ucretsiz", "dil_sayisi"]}
     js_veri = json.dumps({"t": metinler, "oyunlar": veri}, ensure_ascii=False).replace("</", "<\\/")
 
@@ -161,14 +159,12 @@ def sayfa(dil):
 <main>
 <section class="acilis"><div class="kap">
   <div>
-    <a class="etiket belir" href="#oyun/{one_v["id"]}" data-oyun="{one_v["id"]}"><b>{e(t["etiket_b"])}</b>{e(t["etiket"])}</a>
     <h1 class="belir">{e(t["h1_a"])}<br><span class="parlak">{e(t["h1_b"])}</span></h1>
     <p class="giris belir">{e(t["giris"])}</p>
     <div class="dugmeler belir">
       <a class="dugme ana" href="#oyunlar">{e(t["kesfet"])}</a>
       <a class="dugme ikinci" href="{one_v["play"]}" target="_blank" rel="noopener">{SVG_PLAY}{e(t["play"])}</a>
     </div>
-    {sayilar}
   </div>
   <div class="mozaik belir">{mozaik}</div>
 </div></section>

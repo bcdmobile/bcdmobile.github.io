@@ -73,7 +73,10 @@ body.kilit { overflow: hidden; }
 .dil li a span { color: var(--soluk-2); font-size: 12px; text-transform: uppercase; }
 
 /* ---------- açılış ---------- */
-.acilis { padding: 150px 0 90px; position: relative; }
+.acilis { padding: 112px 0 72px; position: relative; }
+.acilis::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px)); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 210, 122, .5), rgba(255, 143, 200, .5), rgba(183, 156, 255, .5), transparent); }
 .acilis .kap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
 .etiket { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px;
   background: var(--yuzey); border: 1px solid var(--kenar); font-size: 13.5px; color: var(--soluk); }
@@ -106,9 +109,6 @@ h1 { font: 800 clamp(44px, 6.2vw, 82px)/1.02 var(--yazi); letter-spacing: -.035e
 .karo .ad img { width: 38px; height: 38px; border-radius: 10px; flex: none; box-shadow: 0 4px 12px rgba(0, 0, 0, .5); }
 .karo .yeni { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px;
   background: var(--vurgu); color: #2a1740; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.sayilar { display: flex; gap: 28px; margin-top: 34px; color: var(--soluk); font-size: 14.5px; }
-.sayilar span { display: flex; align-items: baseline; gap: 7px; }
-.sayilar b { font: 800 28px var(--yazi); color: var(--metin); letter-spacing: -.03em; }
 
 /* ---------- bölüm başlıkları ---------- */
 section { position: relative; }
@@ -170,6 +170,8 @@ h2 { font: 800 clamp(32px, 4vw, 50px)/1.08 var(--yazi); letter-spacing: -.03em; 
 
 /* ---------- ebeveynler için ---------- */
 .bolum.ince { padding: 30px 0 10px; }
+#oyunlar { padding-bottom: 24px; }
+#uygulamalar { padding-top: 34px; }
 .guven { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 26px; align-items: center;
   padding: 22px 28px; border-radius: var(--r); background: var(--yuzey); border: 1px solid var(--kenar); }
 .guven .ust-yazi { margin: 0; writing-mode: horizontal-tb; max-width: 110px; line-height: 1.3; }
@@ -261,7 +263,7 @@ footer .telif { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid va
 
 /* ---------- telefon ve tablet ---------- */
 @media (max-width: 900px) {
-  .acilis { padding: 100px 0 60px; }
+  .acilis { padding: 92px 0 50px; }
   .acilis .kap { grid-template-columns: 1fr; gap: 50px; }
   .one-cikan { grid-template-columns: 1fr; }
   .one-cikan .yazi { padding: 28px 26px 30px; }
@@ -269,7 +271,6 @@ footer .telif { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid va
   .mozaik { gap: 12px; }
   .karo.k2, .karo.k4 { transform: translateY(20px); }
   .karo .ad { font-size: 13.5px; } .karo .ad img { width: 30px; height: 30px; }
-  .sayilar { gap: 20px; }
   .uygulamalar { grid-template-columns: 1fr; }
   footer .kap { grid-template-columns: 1fr 1fr; }
   footer .kap > div:first-child { grid-column: 1 / -1; }
