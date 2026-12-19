@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCD Mobile</title><meta name="theme-color" content="#120e2a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var diller = ["tr", "en", "de", "fr", "es", "it"], secim = null;
+  try { secim = localStorage.getItem("dil"); } catch (e) {}
+  if (diller.indexOf(secim) < 0) {
+    var tercih = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < tercih.length && !secim; i++) {
+      var k = String(tercih[i]).slice(0, 2).toLowerCase();
+      if (diller.indexOf(k) >= 0) secim = k;
+    }
+  }
+  location.replace((secim && diller.indexOf(secim) >= 0 ? secim : "en") + "/" + location.hash);
+})();
+</script></head>
+<body style="background:#120e2a;color:#f7f3ff;font-family:system-ui;text-align:center;padding:40px">
+<noscript><a href="tr/" style="color:#ffd27a">Türkçe</a> · <a href="en/" style="color:#ffd27a">English</a> · <a href="de/" style="color:#ffd27a">Deutsch</a> · <a href="fr/" style="color:#ffd27a">Français</a> · <a href="es/" style="color:#ffd27a">Español</a> · <a href="it/" style="color:#ffd27a">Italiano</a></noscript></body></html>
