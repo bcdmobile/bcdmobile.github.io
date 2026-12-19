@@ -46,8 +46,9 @@ body.kilit { overflow: hidden; }
     linear-gradient(180deg, #160f35 0%, var(--gece) 45%, #0d0a20 100%); }
 .yildizlar { position: absolute; inset: 0; }
 .yildizlar i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff;
-  opacity: .5; animation: parla 4s ease-in-out infinite; }
-@keyframes parla { 50% { opacity: .08; transform: scale(.6); } }
+  opacity: .85; box-shadow: 0 0 4px 1px rgba(255, 255, 255, .55); animation: parla 4s ease-in-out infinite; }
+.yildizlar i.b { box-shadow: 0 0 6px 2px rgba(255, 236, 200, .7), 0 0 14px 3px rgba(183, 156, 255, .35); }
+@keyframes parla { 50% { opacity: .3; transform: scale(.7); } }
 
 /* ---------- üst menü ---------- */
 .menu { position: fixed; top: 0; left: 0; right: 0; z-index: 40;
