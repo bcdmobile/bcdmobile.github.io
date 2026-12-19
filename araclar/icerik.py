@@ -8,7 +8,7 @@ DILLER = {
     "fr": "Français", "es": "Español", "it": "Italiano",
 }
 
-ILETISIM = ""   # iletişim e-postası; boşken sitede gösterilmez
+ILETISIM = "barandmirer2@gmail.com"   # iletişim e-postası; boşken sitede gösterilmez
 
 ARAYUZ = {
     "tr": dict(
