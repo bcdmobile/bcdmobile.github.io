@@ -433,3 +433,7 @@ OYUNLAR = [
         },
     ),
 ]
+
+# Sitedeki sıra (açılış karoları, oyun şeridi, alt bilgi)
+SIRA = ["sihirli-firca", "pati-operasyonu", "iksir-dukkani", "jole-dukkani", "gebelik-rehberi", "ezan-hatirlatici"]
+OYUNLAR.sort(key=lambda o: SIRA.index(o["id"]) if o["id"] in SIRA else len(SIRA))
