@@ -12,10 +12,7 @@ KOK = Path(__file__).resolve().parent.parent
 ADMOB = "google.com, pub-1447754940386411, DIRECT, f08c47fec0942fa0"
 e = html.escape
 
-SVG_LOGO = """<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff8fc8"/><stop offset="1" stop-color="#b79cff"/></linearGradient></defs>
-<rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M16 6.5l2.3 6.2 6.2 2.3-6.2 2.3L16 23.5l-2.3-6.2-6.2-2.3 6.2-2.3z" fill="#1a1238"/>
-<circle cx="23.5" cy="23.5" r="2" fill="#1a1238"/></svg>"""
+SVG_LOGO = '<img class="logo-resim" src="/logo.png" width="34" height="34" alt="">'
 SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8v16.4c0 .8.9 1.3 1.6.9l14-8.2c.7-.4.7-1.4 0-1.8l-14-8.2C5.9 2.5 5 3 5 3.8z" fill="currentColor"/></svg>'
 SVG_DUNYA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
 SVG_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
@@ -103,7 +100,9 @@ def bas(dil, baslik, aciklama, yol="", alternatif=True):
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:image" content="../assets/sihirli-firca/en/kapak.webp">
 {alternatif}
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../stil.css">
 </head>'''
 
@@ -256,7 +255,9 @@ def gizlilik_sayfasi(oyun_id, diller):
 YONLENDIR = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BCD Mobile</title><meta name="theme-color" content="#120e2a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 (function () {
   var diller = %s, secim = null;
@@ -275,7 +276,6 @@ YONLENDIR = """<!DOCTYPE html>
 <noscript>%s</noscript></body></html>
 """
 
-FAVICON = SVG_LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"')
 
 
 def yaz(yol, icerik):
@@ -294,6 +294,5 @@ if __name__ == "__main__":
             yaz(f"gizlilik/{oid}-{d}.html", gizlilik_sayfasi(oid, [d]))
     linkler = " · ".join(f'<a href="{k}/" style="color:#ffd27a">{ad}</a>' for k, ad in DILLER.items())
     yaz("index.html", YONLENDIR % (json.dumps(list(DILLER)), linkler))
-    yaz("favicon.svg", FAVICON)
     yaz("app-ads.txt", ADMOB + "\n")
     yaz(".nojekyll", "")

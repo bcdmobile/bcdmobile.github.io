@@ -56,7 +56,7 @@ body.kilit { overflow: hidden; }
 .menu.kaydi { border-bottom-color: var(--kenar); background: rgba(18, 14, 42, .78); }
 .menu .kap { display: flex; align-items: center; gap: 28px; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; font: 800 19px var(--yazi); letter-spacing: -.02em; }
-.logo svg { width: 30px; height: 30px; }
+.logo .logo-resim { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 4px 14px -4px rgba(183, 156, 255, .55); }
 .menu nav { display: flex; gap: 26px; margin-left: auto; font-size: 14.5px; color: var(--soluk); }
 .menu nav a { transition: color .2s; }
 .menu nav a:hover { color: var(--metin); }
