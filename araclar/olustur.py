@@ -42,7 +42,7 @@ def oyun_verisi(o, dil):
         "ekranlar": [a + x for x in sec(o["ekranlar"], dil)], "yatay": o.get("yatay", False),
         "play": play_url(o["play"], dil) if o["play"] else None,
         "yas": o["yas"], "dil_sayisi": o["dil_sayisi"], "renk": o["renk"],
-        "gizlilik": (f"../gizlilik/{o['id']}-{dil if dil in GIZLILIK.get(o['id'], {}) else 'en'}.html"
+        "gizlilik": o["gizlilik"] if isinstance(o.get("gizlilik"), str) else (f"../gizlilik/{o['id']}-{dil if dil in GIZLILIK.get(o['id'], {}) else 'en'}.html"
                      if o.get("gizlilik") else None),
     }
     if o.get("video"):

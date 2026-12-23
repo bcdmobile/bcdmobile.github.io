@@ -171,6 +171,7 @@ ARAYUZ = {
 
 # tur: "oyun" (kayan şeritte) veya "uygulama" (alttaki bölümde)
 # play: Google Play paket adı (None = Yakında)
+# gizlilik: True = sitedeki gizlilik sayfası (olustur.py GIZLILIK), "https://..." = dış adres
 # yatay: ekran görüntüleri yatay mı
 # ekranlar: {dil: [dosya,...]} ya da tüm diller için tek liste; eksik dil "en"e, o da yoksa ilk dile düşer
 OYUNLAR = [
@@ -220,7 +221,8 @@ OYUNLAR = [
         },
     ),
     dict(
-        id="iksir-dukkani", tur="oyun", play=None, yas="PEGI 3", dil_sayisi=7, renk="#b79cff",
+        id="iksir-dukkani", tur="oyun", play="com.buyuluiksirdukkani.app", yas="PEGI 3", dil_sayisi=7, renk="#b79cff",
+        gizlilik="https://sites.google.com/view/buyuluiksir-gizlilik/ana-sayfa",
         kapak="kapak.webp",
         ekranlar={d: [f"{d}/ekran-{i}.webp" for i in range(1, 7)] for d in ["tr", "en", "de", "fr", "es"]},
         video="video.mp4",
