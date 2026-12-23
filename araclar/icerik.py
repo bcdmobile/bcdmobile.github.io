@@ -221,7 +221,7 @@ OYUNLAR = [
         },
     ),
     dict(
-        id="iksir-dukkani", tur="oyun", play="com.buyuluiksirdukkani.app", yas="PEGI 3", dil_sayisi=7, renk="#b79cff",
+        id="iksir-dukkani", tur="oyun", karo="kapak.webp", play="com.buyuluiksirdukkani.app", yas="PEGI 3", dil_sayisi=7, renk="#b79cff",
         gizlilik="https://sites.google.com/view/buyuluiksir-gizlilik/ana-sayfa",
         kapak="kapak.webp",
         ekranlar={d: [f"{d}/ekran-{i}.webp" for i in range(1, 7)] for d in ["tr", "en", "de", "fr", "es"]},

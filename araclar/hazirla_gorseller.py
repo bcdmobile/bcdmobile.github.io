@@ -76,7 +76,7 @@ def oyun_iksir():
     print("Büyülü İksir Dükkanı")
     m = "Sihirli-atolye/tanitim-videosu/out/play-store"
     webp(f"{m}/uygulama-ikonu-512x512.png", "iksir-dukkani/ikon.webp", 256)
-    webp(f"{m}/ozellik-grafigi-yazisiz-1024x500.png", "iksir-dukkani/kapak.webp", 1024)
+    webp("Sihirli-atolye/magaza-gorselleri/play-one-cikan-grafik-1024x500.png", "iksir-dukkani/kapak.webp", 1024)
     adlar = ["1-menu", "2-musteri", "3-hazirla", "4-susle", "5-raf", "6-teslim"]
     for d in ["tr", "en", "de", "fr", "es"]:
         for i, a in enumerate(adlar, 1):
