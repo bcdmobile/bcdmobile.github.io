@@ -266,7 +266,8 @@ OYUNLAR = [
         },
     ),
     dict(
-        id="jole-dukkani", tur="oyun", karo="mimi.webp", play=None, yas="PEGI 3", dil_sayisi=14, renk="#ff9fbf",
+        id="jole-dukkani", tur="oyun", karo="mimi.webp", play="com.mimisjellyshop.app", yas="PEGI 3", dil_sayisi=14, renk="#ff9fbf",
+        gizlilik="https://sites.google.com/view/mimis-jelly-shop-privacy/ana-sayfa",
         kapak="kapak.webp", ekranlar=[f"ekran-{i}.webp" for i in range(1, 8)], video="video.mp4",
         metin={
             "tr": dict(ad="Mimi'nin Jöle Dükkanı", kisa="Mimi için rengârenk jöleler yap, süsle, yedir ve sevimli köpeği giydir!",
