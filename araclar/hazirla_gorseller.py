@@ -129,10 +129,11 @@ def uyg_ezan():
     print("Ezan Hatırlatıcı")
     m = "ezan-vakti/magaza"
     webp(f"{m}/play_ikon_512.png", "ezan-hatirlatici/ikon.webp", 256)
-    webp(f"{m}/ozellik_grafigi_1024x500.png", "ezan-hatirlatici/kapak.webp", 1024)
-    adlar = ["1_vakitler", "2_ramazan", "3_kible", "4_imsakiye", "5_zikir", "6_gunler", "7_ayarlar", "8_arapca"]
-    for i, a in enumerate(adlar, 1):
-        webp(f"{m}/ekran_goruntuleri/{a}.png", f"ezan-hatirlatici/ekran-{i}.webp", yukseklik=1100)
+    adlar = ["1_vakitler", "2_kible", "3_ramazan", "4_takvim", "5_zikir", "6_gunler", "7_ayarlar"]
+    for d in ["tr", "en"]:
+        webp(f"{m}/gorseller/{d}/{d}_tanitim_1024x500.png", f"ezan-hatirlatici/{d}/kapak.webp", 1024)
+        for i, a in enumerate(adlar, 1):
+            webp(f"{m}/gorseller/{d}/{d}_{a}.jpg", f"ezan-hatirlatici/{d}/ekran-{i}.webp", yukseklik=1100)
 
 
 if __name__ == "__main__":
